@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ed">
+<title>For Usha Sree, My Babyy ❤️</title>
+<style>
+:root{--pink:#ffe5ed;--rose:#ff7898;--red:#d92752;--deep:#8e1738;--cream:#fff9fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(145deg,#fff5f8,#ffdce7);color:var(--deep);min-height:100vh;overflow-x:hidden}
+main{width:min(920px,94vw);margin:0 auto;padding:28px 0 55px}
+.screen{display:none;min-height:85vh;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:28px 18px}
+.screen.active{display:flex}
+.panel{width:min(720px,100%);padding:clamp(24px,5vw,48px);border:1px solid #ffc1d1;border-radius:28px;background:#ffffffd9;box-shadow:0 18px 55px #b52b5120}
+.eyebrow{font:600 12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c54a6a}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.08;margin:14px 0;color:var(--deep)}
+h2{font-size:clamp(28px,5vw,42px);margin:8px 0 18px}
+p{font:17px/1.7 Arial,sans-serif;color:#7b4052}
+.heart{font-size:48px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+button{border:0;border-radius:999px;padding:14px 27px;font:700 15px Arial,sans-serif;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px)}
+.primary{background:var(--red);color:white;box-shadow:0 8px 20px #d9275240}
+.secondary{background:#ffe1e9;color:var(--deep)}
+.buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+#noBtn{position:relative}
+.note{font:13px Arial,sans-serif;color:#a36b7c;margin-top:20px}
+.balloon-area{display:grid;grid-template-columns:repeat(4,minmax(55px,1fr));gap:14px;max-width:540px;width:100%;margin:28px auto}
+.balloon{position:relative;height:116px;border-radius:50% 50% 46% 46%;color:white;font:700 14px Arial,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset -9px -8px 0 #00000010,0 8px 14px #9a25401c;animation:float 2.8s ease-in-out infinite}
+.balloon:after{content:"";position:absolute;bottom:-13px;left:50%;width:2px;height:19px;background:#c88b9b}
+.balloon:nth-child(4n+1){background:#ed5379}.balloon:nth-child(4n+2){background:#f28eaa}.balloon:nth-child(4n+3){background:#bd3159}.balloon:nth-child(4n){background:#f5a8bb}
+.balloon.popped{animation:pop .28s forwards;pointer-events:none}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pop{to{transform:scale(1.5);opacity:0}}
+.progress{font:14px Arial,sans-serif;color:#a34a65}
+.letter{background:#fffaf5;border:1px solid #f4c9b7;border-radius:12px;padding:clamp(22px,5vw,42px);text-align:left;box-shadow:0 8px 25px #8e173812}
+.letter p{font:18px/1.9 Georgia,serif;color:#68414c;white-space:pre-line}
+.signature{text-align:right;font-style:italic;color:#b72c53}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}
+.photo-slot{min-height:170px;border:2px dashed #ef9db2;border-radius:15px;background:#fff4f7;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#a34a65;font:14px Arial,sans-serif}
+.photo-slot img{width:100%;height:100%;min-height:170px;object-fit:cover}
+input[type=file]{max-width:100%;font:13px Arial,sans-serif}
+.final-heart{font-size:70px;animation:pulse 1.2s infinite}
+footer{font:12px Arial,sans-serif;color:#b27688;text-align:center;padding:18px}
+@media(max-width:520px){.balloon-area{grid-template-columns:repeat(3,1fr);gap:10px}.balloon{height:96px;font-size:12px}.panel{border-radius:22px}}
+</style>
+</head>
+<body>
+<main>
+<section class="screen active" id="welcome">
+ <div class="panel">
+  <div class="heart">❤️</div><div class="eyebrow">A little birthday surprise</div>
+  <h1>Hey, <span id="herNameTitle">Usha Sree</span>…</h1>
+  <p>Babyy, I made a little something just for you. A few smiles, some memories, and a message from my heart.</p>
+  <h2>Would you like to open it?</h2>
+  <div class="buttons"><button class="primary" onclick="go('balloons')">YES, show me ❤️</button><button class="secondary" id="noBtn" onclick="noClick()">NO 🙈</button></div>
+  <div class="note" id="noNote">Psst… the YES button is the fun one.</div>
+ </div>
+</section>
+
+<section class="screen" id="balloons">
+ <div class="panel">
+  <div class="eyebrow">A tiny game for you</div><h2>Pop every balloon! 🎈</h2>
+  <p>There’s a little message waiting behind each one.</p>
+  <div class="progress" id="progress">0 of 8 popped</div>
+  <div class="balloon-area" id="balloonsArea"></div>
+  <p id="balloonMessage" aria-live="polite">Tap a balloon to pop it.</p>
+  <button class="primary" id="toLetter" style="display:none" onclick="go('letter')">Read your letter 💌</button>
+ </div>
+</section>
+
+<section class="screen" id="letter">
+ <div class="panel">
+  <div class="eyebrow">A message from my heart</div><h2>For you, always 💗</h2>
+  <div class="letter">
+   <p id="letterText">Happy Birthday, my Babyy, Usha Sree! ❤️
+
+On 31 December, the world celebrates a new year coming, but I get to celebrate someone who is truly special to me — YOU.
+
+I hope your day is filled with happiness, laughter, sweet surprises, and everything that makes you smile. Thank you for being yourself and for all the lovely memories we share.
+
+Always remember how special you are to me. Keep smiling, keep shining, and never stop being the wonderful person you are.
+
+With lots of love,
+Adarsh ❤️
+
+Happy Birthday, Babyy! 🎂</p>
+   <p class="signature">Forever cheering for you,<br>Adarsh ❤️</p>
+  </div>
+  <div class="buttons"><button class="primary" onclick="go('memories')">A few memories 📸</button></div>
+ </div>
+</section>
+
+<section class="screen" id="memories">
+ <div class="panel">
+  <div class="eyebrow">Little moments, big memories</div><h2>Our favourite pictures 📷</h2>
+  <p>Add 3 or 4 of your favourite photos here. They stay on this device and are not uploaded anywhere.</p>
+  <input id="photoInput" type="file" accept="image/*" multiple>
+  <div class="photo-grid" id="photoGrid">
+   <div class="photo-slot">Memory 1</div><div class="photo-slot">Memory 2</div><div class="photo-slot">Memory 3</div><div class="photo-slot">Memory 4 (optional)</div>
+  </div>
+  <div class="buttons"><button class="primary" onclick="go('final')">One last thing… ❤️</button></div>
+ </div>
+</section>
+
+<section class="screen" id="final">
+ <div class="panel">
+  <div class="final-heart">💖</div><div class="eyebrow">Today is all about you</div>
+  <h1>Happy Birthday,<br><span id="herNameFinal">Usha Sree</span>!</h1>
+  <p>May your year be filled with happy surprises, peaceful days, big dreams, and countless reasons to smile. With love, Adarsh. ❤️</p>
+  <h2>You're truly special. ❤️</h2>
+  <button class="secondary" onclick="go('welcome')">Watch it again ↻</button>
+ </div>
+</section>
+</main>
+<footer>Made with love, just for you ❤️</footer>
+<script>
+const messages=["You make ordinary days brighter ✨","Your smile is one of a kind 💗","You deserve all the happiness 🌷","You are stronger than you know 💪","Never stop being your lovely self 🦋","You make memories worth keeping 📸","The world is better with you in it ❤️","And most of all… YOU ARE SPECIAL! 💖"];
+let popped=0;
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function noClick(){const b=document.getElementById('noBtn');document.getElementById('noNote').textContent="Are you sure? This surprise was made just for you! 🥹";b.style.transform=`translate(${Math.random()*80-40}px,${Math.random()*35-17}px)`;}
+function makeBalloons(){const area=document.getElementById('balloonsArea');messages.forEach((m,i)=>{const b=document.createElement('button');b.className='balloon';b.type='button';b.textContent='POP!';b.setAttribute('aria-label','Pop balloon '+(i+1));b.addEventListener('click',()=>{if(b.classList.contains('popped'))return;b.classList.add('popped');popped++;document.getElementById('progress').textContent=popped+' of '+messages.length+' popped';document.getElementById('balloonMessage').textContent=m;if(popped===messages.length){document.getElementById('balloonMessage').textContent='You found every message! You really are special. ❤️';document.getElementById('toLetter').style.display='inline-block';}});area.appendChild(b);});}
+makeBalloons();
+document.getElementById('photoInput').addEventListener('change',e=>{
+ const grid=document.getElementById('photoGrid');grid.innerHTML='';
+ const files=[...e.target.files].filter(file=>file.type.startsWith('image/')).slice(0,4);
+ files.forEach((file,i)=>{const url=URL.createObjectURL(file);const slot=document.createElement('div');slot.className='photo-slot';const img=document.createElement('img');img.src=url;img.alt='Memory '+(i+1);slot.appendChild(img);grid.appendChild(slot);});
+ if(!files.length)grid.innerHTML='<div class="photo-slot">Choose 3 or 4 photos to begin</div>';
+ if(e.target.files.length>4)alert('I have used the first 4 photos. ❤️');
+});
+</script>
+</body>
+</html>
